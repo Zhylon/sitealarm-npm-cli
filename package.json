@@ -1,6 +1,6 @@
 {
   "name": "@sitealarm/cli",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "description": "Official Sitealarm.app CLI — manage all your monitors from your terminal, scripts, or CI.",
   "type": "module",
   "packageManager": "pnpm@10.12.1",
