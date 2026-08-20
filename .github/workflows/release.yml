@@ -1,0 +1,51 @@
+name: Publish to npm
+
+on:
+  push:
+    tags:
+      - 'v*'
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22.12.0'
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'pnpm'
+
+      # Trusted publishing needs npm >= 11.5.1; GitHub's runner images ship a
+      # much older bundled npm, so this can't be skipped even though the
+      # rest of the pipeline uses pnpm.
+      - run: npm install -g npm@latest
+
+      - name: Verify the pushed tag matches package.json's version
+        run: |
+          package_version="v$(node -p "require('./package.json').version")"
+          if [ "$package_version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package.json version ($package_version)." >&2
+            exit 1
+          fi
+
+      - run: pnpm install --frozen-lockfile
+
+      # Runs the build first via the "pretest" script, so this is also the
+      # build step — a stale dist/ never gets published, and a broken build
+      # or test run stops the release before anything reaches the registry.
+      - run: pnpm test
+
+      # No NODE_AUTH_TOKEN / --provenance: trusted publishing exchanges the
+      # id-token above for a short-lived publish credential and attaches
+      # provenance automatically. Requires this exact repo + workflow file
+      # to be registered as a "Trusted Publisher" on the package's npmjs.com
+      # settings first — https://docs.npmjs.com/trusted-publishers.
+      - run: npm publish
