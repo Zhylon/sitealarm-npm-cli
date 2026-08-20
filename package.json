@@ -1,0 +1,74 @@
+{
+  "name": "@sitealarm/cli",
+  "version": "1.0.0",
+  "description": "Official Sitealarm.app CLI — manage all your monitors from your terminal, scripts, or CI.",
+  "type": "module",
+  "packageManager": "pnpm@10.12.1",
+  "engines": {
+    "node": ">=22.12.0"
+  },
+  "bin": {
+    "sitealarm": "./bin/run.js"
+  },
+  "files": [
+    "bin",
+    "dist",
+    "README.md",
+    "LICENSE.md"
+  ],
+  "scripts": {
+    "build": "pnpm clean && tsc -p tsconfig.build.json",
+    "clean": "node --disable-warning=ExperimentalWarning --experimental-strip-types scripts/clean.ts",
+    "pretest": "pnpm build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "watch": "tsc -p tsconfig.build.json --watch --preserveWatchOutput"
+  },
+  "keywords": [
+    "sitealarm",
+    "cli",
+    "uptime",
+    "monitoring",
+    "monitor",
+    "heartbeat",
+    "oclif"
+  ],
+  "author": "Sitealarm (https://sitealarm.app)",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Zhylon/sitealarm-npm-cli.git"
+  },
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  },
+  "dependencies": {
+    "@oclif/core": "^4.14.0"
+  },
+  "devDependencies": {
+    "@oclif/test": "^4.1.22",
+    "@types/node": "^26.2.0",
+    "typescript": "^7.0.2",
+    "vitest": "^4.1.11"
+  },
+  "oclif": {
+    "bin": "sitealarm",
+    "dirname": "sitealarm",
+    "commands": "./dist/commands",
+    "topicSeparator": " ",
+    "topics": {
+      "auth": {
+        "description": "Manage stored API tokens."
+      },
+      "config": {
+        "description": "Manage persisted default settings."
+      },
+      "heartbeats": {
+        "description": "Manage heartbeats."
+      },
+      "monitors": {
+        "description": "Manage monitors."
+      }
+    }
+  }
+}

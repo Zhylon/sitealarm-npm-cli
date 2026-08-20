@@ -1,0 +1,14 @@
+dist/
+coverage/
+node_modules/
+.pnpm-store/
+
+# pack artifacts
+*.tgz
+
+# local agent worktrees and research scratch — never commit or publish
+.orca/
+research/
+
+# internal release runbook — kept local, not published
+RELEASING.md
