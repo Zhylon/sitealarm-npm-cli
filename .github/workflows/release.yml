@@ -19,14 +19,16 @@ jobs:
 
       - uses: actions/setup-node@v4
         with:
-          node-version: '22.12.0'
+          node-version: '22'
           registry-url: 'https://registry.npmjs.org'
           cache: 'pnpm'
 
       # Trusted publishing needs npm >= 11.5.1; GitHub's runner images ship a
       # much older bundled npm, so this can't be skipped even though the
-      # rest of the pipeline uses pnpm.
-      - run: npm install -g npm@latest
+      # rest of the pipeline uses pnpm. Pinned to the 11.x line rather than
+      # @latest — npm 12 raised its own Node engine requirement past what
+      # the '22' node-version above resolves to on older runner images.
+      - run: npm install -g npm@11
 
       - name: Verify the pushed tag matches package.json's version
         run: |
